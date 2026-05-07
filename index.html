@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Engineering Career Talk</title>
+
+  <!-- Google Fonts: Roboto and Google Sans (using Inter as fallback if Sans not available in some systems, though Roboto is standard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Google Material Design Colors */
+      --google-blue: #4285F4;
+      --google-red: #EA4335;
+      --google-yellow: #FBBC05;
+      --google-green: #34A853;
+      --google-text: #202124;
+      --google-bg: #F8F9FA;
+      --google-white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Google Sans', 'Roboto', 'Inter', sans-serif;
+      color: var(--google-text);
+      background-color: var(--google-bg);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      font-size: 24px;
+      /* Large base font size for readability */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-weight: 700;
+      color: var(--google-text);
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      color: var(--google-blue);
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    h4 {
+      font-size: 1.4rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .section-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 20px;
+      box-sizing: border-box;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Card layout with Google Material soft shadow */
+    .card {
+      background: var(--google-white);
+      box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+      border-radius: 12px;
+      padding: 40px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-left {
+      text-align: left;
+    }
+
+    /* Accent Colors */
+    .highlight-blue {
+      color: var(--google-blue);
+    }
+
+    .highlight-red {
+      color: var(--google-red);
+    }
+
+    .highlight-green {
+      color: var(--google-green);
+    }
+
+    .highlight-yellow {
+      color: var(--google-yellow);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .badge-blue {
+      background: rgba(66, 133, 244, 0.1);
+      color: var(--google-blue);
+    }
+
+    .badge-green {
+      background: rgba(52, 168, 83, 0.1);
+      color: var(--google-green);
+    }
+
+    .badge-yellow {
+      background: rgba(251, 188, 5, 0.1);
+      color: var(--google-yellow);
+    }
+
+    .badge-red {
+      background: rgba(234, 67, 53, 0.1);
+      color: var(--google-red);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.5em;
+      margin-top: 0;
+    }
+
+    li {
+      margin-bottom: 12px;
+    }
+
+    .muted-text {
+      color: #5f6368;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Slide 1 -->
+  <section class="section-container text-center">
+    <div class="card" style="padding: 100px 40px;">
+      <div class="badge badge-blue">政大數據分析社 × Career Talk</div>
+      <h1 style="color: var(--google-blue);">Data Engineering</h1>
+      <h3 class="muted-text">What it is & how to get in</h3>
+      <div style="margin-top: 80px;">
+        <p style="font-size: 1.5em; font-weight: bold; margin-bottom: 8px;">Allen Shi</p>
+        <p class="muted-text" style="font-size: 1.1em;">Data Engineering | Cloud Data Architecture | Data Governance</p>
+        <p class="muted-text">2026.05.07</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="section-container">
+    <div style="width: 100%; margin-bottom: 40px; text-align: center;">
+      <h2>Today's agenda</h2>
+      <p class="muted-text" style="font-size: 1.2em;">Six sections, then Q&A</p>
+    </div>
+    <div class="grid-2">
+      <div class="card text-center">
+        <h3 class="highlight-blue">01 About me</h3>
+        <p>How I got here</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="highlight-green">02 What DE actually does</h3>
+        <p>Beyond the buzzwords</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="highlight-yellow">03 Architecture & tools</h3>
+        <p>How real systems are built</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="highlight-red">04 Real challenges</h3>
+        <p>What breaks, and why</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="highlight-blue">05 How to get there</h3>
+        <p>Skills, roadmap, portfolio</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="highlight-green">06 Career & Q&A</h3>
+        <p>AI era · advice · open mic</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3 & 4: About Me -->
+  <section class="section-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <div class="badge badge-blue">Section 01</div>
+      <h2 style="font-size: 3.5rem;">About me</h2>
+    </div>
+    <div class="card">
+      <h3 style="border-bottom: 2px solid var(--google-bg); padding-bottom: 20px; margin-bottom: 30px;">Who am I?</h3>
+      <div class="grid-2" style="font-size: 1.1em; gap: 40px;">
+        <div><span class="highlight-blue" style="font-weight: 700; display: block; margin-bottom: 8px;">Role</span>
+          <p class="muted-text">Engineering Lead, European data company</p>
+        </div>
+        <div><span class="highlight-red" style="font-weight: 700; display: block; margin-bottom: 8px;">Focus</span>
+          <p class="muted-text">Data engineering · cloud architecture · data governance</p>
+        </div>
+        <div><span class="highlight-yellow"
+            style="font-weight: 700; display: block; margin-bottom: 8px;">Teaching</span>
+          <p class="muted-text">Instructor & curriculum consultant — WiEDU TibaMe / III</p>
+        </div>
+        <div><span class="highlight-green"
+            style="font-weight: 700; display: block; margin-bottom: 8px;">Certified</span>
+          <p class="muted-text">Google Cloud Professional Data Engineer & Cloud Architect</p>
+        </div>
+        <div><span class="highlight-blue" style="font-weight: 700; display: block; margin-bottom: 8px;">Studied</span>
+          <p class="muted-text">Mathematics, National Central University</p>
+        </div>
+        <div><span class="highlight-red" style="font-weight: 700; display: block; margin-bottom: 8px;">Years in
+            DE</span>
+          <p class="muted-text">~7 years across startups and enterprise</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide: Find me online -->
+  <section class="section-container">
+    <div class="card" style="padding: 60px;">
+      <h2 class="text-center" style="margin-bottom: 60px;">Find me online</h2>
+      <div style="display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;">
+        <div style="text-align: center;">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://uuboyscy.dev"
+            alt="Website QR Code"
+            style="border-radius: 12px; border: 1px solid #dadce0; padding: 15px; background: white; width: 250px; height: 250px;">
+          <p
+            style="margin-top: 20px; margin-bottom: 8px; font-weight: 700; font-size: 1.2em; color: var(--google-text);">
+            Website</p>
+          <a href="https://uuboyscy.dev" target="_blank"
+            style="color: var(--google-blue); font-size: 0.9em; text-decoration: none;">uuboyscy.dev</a>
+        </div>
+        <div style="text-align: center;">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.linkedin.com/in/chengyou-shi/"
+            alt="LinkedIn QR Code"
+            style="border-radius: 12px; border: 1px solid #dadce0; padding: 15px; background: white; width: 250px; height: 250px;">
+          <p
+            style="margin-top: 20px; margin-bottom: 8px; font-weight: 700; font-size: 1.2em; color: var(--google-text);">
+            LinkedIn</p>
+          <a href="https://www.linkedin.com/in/chengyou-shi/" target="_blank"
+            style="color: var(--google-blue); font-size: 0.9em; text-decoration: none;">linkedin.com/in/chengyou-shi</a>
+        </div>
+        <div style="text-align: center;">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.fifty-five.com/"
+            alt="Company QR Code"
+            style="border-radius: 12px; border: 1px solid #dadce0; padding: 15px; background: white; width: 250px; height: 250px;">
+          <p
+            style="margin-top: 20px; margin-bottom: 8px; font-weight: 700; font-size: 1.2em; color: var(--google-text);">
+            Company</p>
+          <a href="https://www.fifty-five.com/" target="_blank"
+            style="color: var(--google-blue); font-size: 0.9em; text-decoration: none;">fifty-five.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Path -->
+  <section class="section-container">
+    <h2 class="text-center">My path</h2>
+    <p class="text-center muted-text" style="margin-bottom: 40px;">from student to engineer</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="highlight-blue">Math student</h3>
+        <p><strong>Foundations</strong><br><span class="muted-text">Learning to think in systems</span></p>
+      </div>
+      <div class="card">
+        <h3 class="highlight-red">Software dev</h3>
+        <p><strong>Java & Spring Boot</strong><br><span class="muted-text">APIs, services, real production code</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3 class="highlight-yellow">Big data era</h3>
+        <p><strong>Hadoop · Spark · Flink</strong><br><span class="muted-text">Cluster ops, tuning, late-night
+            fixes</span></p>
+      </div>
+      <div class="card">
+        <h3 class="highlight-green">Cloud era</h3>
+        <p><strong>BigQuery · S3 · dbt</strong><br><span class="muted-text">Less infra, more governance & quality</span>
+        </p>
+      </div>
+      <div class="card text-center"
+        style="grid-column: 1 / -1; background: rgba(66, 133, 244, 0.05); border: 1px solid rgba(66, 133, 244, 0.2);">
+        <h3 class="highlight-blue" style="font-size: 2.5rem; margin-bottom: 20px;">Today</h3>
+        <p style="font-size: 1.2em;"><strong>Architect mindset</strong><br><span class="muted-text">Designing systems,
+            not just writing code</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Why DE -->
+  <section class="section-container">
+    <div class="card">
+      <h2 class="text-center" style="margin-bottom: 40px;">Why I chose data engineering</h2>
+      <div
+        style="background: var(--google-bg); padding: 40px; border-radius: 12px; border-left: 8px solid var(--google-blue); margin-bottom: 50px;">
+        <p style="font-size: 1.8em; font-weight: 700; margin: 0; color: var(--google-text);">“Raw data is useless.
+          Someone has to make it reliable.”</p>
+        <p class="muted-text" style="margin-top: 16px; font-size: 1.2em;">That “someone” is the data engineer.</p>
+      </div>
+      <div class="grid-2" style="gap: 40px;">
+        <div>
+          <h3 class="highlight-blue">It's the bridge</h3>
+          <p class="muted-text">Between raw chaos and clean insight — every company needs that bridge.</p>
+        </div>
+        <div>
+          <h3 class="highlight-red">It scales with you</h3>
+          <p class="muted-text">From scripts, to systems, to architecture. The ceiling is high.</p>
+        </div>
+        <div style="grid-column: 1 / -1; text-align: center;">
+          <h3 class="highlight-green">It survives hype</h3>
+          <p class="muted-text">Tools change every year. The fundamentals — and judgment — don't.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7 & 8: What DE does -->
+  <section class="section-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <div class="badge badge-green">Section 02</div>
+      <h2 style="font-size: 3.5rem; color: var(--google-green);">What data engineers actually do</h2>
+    </div>
+    <div class="card text-center">
+      <h3 style="margin-bottom: 40px; font-size: 2.5rem;">Why does data engineering exist?</h3>
+      <div class="grid-2">
+        <div class="card" style="box-shadow: none; border: 1px solid #dadce0; background: var(--google-bg);">
+          <h1 style="color: var(--google-red); font-size: 5rem; margin-bottom: 16px;">57%</h1>
+          <p>of companies say their data lacks structure or quality for AI</p>
+          <p class="muted-text" style="font-size: 0.8em; font-weight: bold;"><a
+              href="https://www.gartner.com/en/articles/hype-cycle-for-artificial-intelligence" target="_blank"
+              style="color: var(--google-blue); text-decoration: none;">Gartner, 2025</a></p>
+        </div>
+        <div class="card" style="box-shadow: none; border: 1px solid #dadce0; background: var(--google-bg);">
+          <h1 style="color: var(--google-yellow); font-size: 5rem; margin-bottom: 16px;">56%</h1>
+          <p>data professionals say data quality is their biggest challenge</p>
+          <p class="muted-text" style="font-size: 0.8em; font-weight: bold;"><a
+              href="https://www.getdbt.com/blog/ai-driving-surge-in-data-budgets-2025-state-of-analytics-engineering"
+              target="_blank" style="color: var(--google-blue); text-decoration: none;">dbt Labs, 2025</a></p>
+        </div>
+        <div class="card"
+          style="grid-column: 1 / -1; box-shadow: none; border: 1px solid #dadce0; background: rgba(234, 67, 53, 0.05);">
+          <h1 style="color: var(--google-red); font-size: 5rem; margin-bottom: 16px;">1×</h1>
+          <p style="font-size: 1.4em; font-weight: 700;">bad number on a dashboard can break trust for an entire quarter
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Day in the life -->
+  <section class="section-container">
+    <h2 class="text-center">A day in the life</h2>
+    <p class="text-center muted-text" style="margin-bottom: 40px;">It's rarely the work the job description promised</p>
+    <div style="width: 100%; display: flex; flex-direction: column; gap: 24px;">
+      <div class="card" style="display: flex; gap: 40px; align-items: center; padding: 30px 40px;">
+        <div style="font-size: 2.5rem; font-weight: 700; color: var(--google-blue); min-width: 140px;">09:00</div>
+        <div>
+          <h3 style="margin: 0;">Morning checks</h3>
+          <p class="muted-text" style="margin: 8px 0 0 0;">Did last night's pipelines finish? Any silent failures?</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 40px; align-items: center; padding: 30px 40px;">
+        <div style="font-size: 2.5rem; font-weight: 700; color: var(--google-red); min-width: 140px;">10:30</div>
+        <div>
+          <h3 style="margin: 0;">"The dashboard is wrong"</h3>
+          <p class="muted-text" style="margin: 8px 0 0 0;">Trace the number from BI back through dbt, warehouse,
+            ingestion, source.</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 40px; align-items: center; padding: 30px 40px;">
+        <div style="font-size: 2.5rem; font-weight: 700; color: var(--google-yellow); min-width: 140px;">13:00</div>
+        <div>
+          <h3 style="margin: 0;">Build new things</h3>
+          <p class="muted-text" style="margin: 8px 0 0 0;">A new pipeline, a schema change, a backfill plan.</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 40px; align-items: center; padding: 30px 40px;">
+        <div style="font-size: 2.5rem; font-weight: 700; color: var(--google-green); min-width: 140px;">15:00</div>
+        <div>
+          <h3 style="margin: 0;">Talk to humans</h3>
+          <p class="muted-text" style="margin: 8px 0 0 0;">PM wants a metric. Analyst wants more columns. ML wants
+            fresher data.</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 40px; align-items: center; padding: 30px 40px;">
+        <div style="font-size: 2.5rem; font-weight: 700; color: var(--google-blue); min-width: 140px;">17:00</div>
+        <div>
+          <h3 style="margin: 0;">Review & fix tech debt</h3>
+          <p class="muted-text" style="margin: 8px 0 0 0;">Clean up a flaky job. Document something nobody else can
+            read.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10 & 11: Pipeline Core Responsibilities -->
+  <section class="section-container">
+    <div class="card">
+      <h2 class="text-center" style="margin-bottom: 50px;">Core responsibilities</h2>
+      <div class="grid-2">
+        <div style="padding: 20px;">
+          <h3 class="highlight-blue">1. Ingest</h3>
+          <p class="muted-text">Pull data reliably from databases, APIs, logs, files.</p>
+        </div>
+        <div style="padding: 20px;">
+          <h3 class="highlight-red">2. Transform</h3>
+          <p class="muted-text">Clean, join, reshape — turn raw into usable.</p>
+        </div>
+        <div style="padding: 20px;">
+          <h3 class="highlight-yellow">3. Model</h3>
+          <p class="muted-text">Schema design that holds up as the business changes.</p>
+        </div>
+        <div style="padding: 20px;">
+          <h3 class="highlight-green">4. Operate</h3>
+          <p class="muted-text">Monitor, alert, fix. Pipelines run 24/7 whether you're awake or not.</p>
+        </div>
+        <div
+          style="grid-column: 1 / -1; padding: 20px; text-align: center; background: var(--google-bg); border-radius: 12px;">
+          <h3 class="highlight-blue">5. Govern</h3>
+          <p class="muted-text">Quality, lineage, access — bad data is worse than no data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <h2 class="text-center">The data pipeline</h2>
+    <p class="text-center muted-text" style="margin-bottom: 40px;">A mental model</p>
+    <div class="card text-center" style="padding: 80px 40px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div style="flex: 1;">
+          <h3 style="margin: 0;">Source</h3>
+          <p class="muted-text" style="font-size: 0.9em; margin-top: 8px;">DB · API · logs</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div
+          style="flex: 1; padding: 30px 20px; background: rgba(66, 133, 244, 0.05); border: 2px dashed var(--google-blue); border-radius: 12px;">
+          <h3 style="color: var(--google-blue); margin: 0;">Ingestion</h3>
+          <p class="muted-text" style="font-size: 0.9em; margin-top: 8px;">Kafka · CDC</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div
+          style="flex: 1; padding: 30px 20px; background: rgba(66, 133, 244, 0.05); border: 2px dashed var(--google-blue); border-radius: 12px;">
+          <h3 style="color: var(--google-blue); margin: 0;">Processing</h3>
+          <p class="muted-text" style="font-size: 0.9em; margin-top: 8px;">Spark · Python</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div
+          style="flex: 1; padding: 30px 20px; background: rgba(66, 133, 244, 0.05); border: 2px dashed var(--google-blue); border-radius: 12px;">
+          <h3 style="color: var(--google-blue); margin: 0;">Storage</h3>
+          <p class="muted-text" style="font-size: 0.9em; margin-top: 8px;">Warehouse · Lake</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div style="flex: 1;">
+          <h3 style="margin: 0;">Consumers</h3>
+          <p class="muted-text" style="font-size: 0.9em; margin-top: 8px;">Analysts · ML</p>
+        </div>
+      </div>
+      <div style="margin-top: 80px; padding: 30px; background: rgba(52, 168, 83, 0.1); border-radius: 12px;">
+        <p style="color: var(--google-green); font-weight: 700; margin: 0; font-size: 1.2em;">DE owns the middle three.
+          The edges are where you talk to humans (and now, AI agents).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12 & 13: Roles and Cross-functional -->
+  <section class="section-container">
+    <h2 class="text-center">DE vs. other data roles</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="highlight-blue">Data engineer</h3>
+        <p style="font-weight: 700; margin-bottom: 8px;">Build the pipeline</p>
+        <p class="muted-text">Make data reliable, fresh, and queryable.</p>
+      </div>
+      <div class="card">
+        <h3 class="highlight-green">Data analyst</h3>
+        <p style="font-weight: 700; margin-bottom: 8px;">Answer questions</p>
+        <p class="muted-text">Turn data into decisions and dashboards.</p>
+      </div>
+      <div class="card">
+        <h3 class="highlight-yellow">Data scientist</h3>
+        <p style="font-weight: 700; margin-bottom: 8px;">Build models</p>
+        <p class="muted-text">Predict, cluster, experiment.</p>
+      </div>
+      <div class="card">
+        <h3 class="highlight-red">ML engineer</h3>
+        <p style="font-weight: 700; margin-bottom: 8px;">Deploy models</p>
+        <p class="muted-text">Take models from notebook to production.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <div class="card">
+      <h2 class="text-center" style="margin-bottom: 60px;">Who does DE work with?</h2>
+      <div class="grid-2" style="gap: 40px; margin-bottom: 60px;">
+        <div class="text-center">
+          <h3 class="highlight-red">Product / PM</h3>
+          <p class="muted-text">Defines what matters</p>
+        </div>
+        <div class="text-center">
+          <h3 class="highlight-yellow">Analysts / BI</h3>
+          <p class="muted-text">Consumes your data</p>
+        </div>
+        <div class="text-center">
+          <h3 class="highlight-green">ML / Data science</h3>
+          <p class="muted-text">Trains on your data</p>
+        </div>
+        <div class="text-center">
+          <h3 class="highlight-blue">Backend / SWE</h3>
+          <p class="muted-text">Owns the source data</p>
+        </div>
+      </div>
+      <div
+        style="background: rgba(66, 133, 244, 0.05); border: 2px solid rgba(66, 133, 244, 0.2); border-radius: 12px; padding: 40px; text-align: center;">
+        <h2 style="margin: 0; color: var(--google-blue); font-size: 3rem;">Data Engineer is at the center</h2>
+        <p class="muted-text" style="margin-top: 20px; font-size: 1.2em;">Highly cross-functional — your work is only as
+          good as the conversations behind it</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14 & 15: Architecture -->
+  <section class="section-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <div class="badge badge-yellow">Section 03</div>
+      <h2 style="font-size: 3.5rem; color: var(--google-yellow);">Modern data engineering architecture</h2>
+    </div>
+    <div class="card text-center" style="padding: 60px;">
+      <h3 style="margin-bottom: 50px; font-size: 2.5rem;">The modern data stack</h3>
+      <div style="display: flex; flex-direction: column; gap: 24px; align-items: center;">
+        <div class="muted-text" style="font-weight: 700;">↑ closer to systems</div>
+
+        <div
+          style="width: 80%; padding: 30px; background: var(--google-bg); border: 1px solid #dadce0; border-radius: 12px;">
+          <h4 class="highlight-blue" style="margin-bottom: 8px;">Source systems</h4>
+          <p class="muted-text" style="margin:0;">DB · APIs · logs · files</p>
+        </div>
+        <!-- Orchestration Wrapper -->
+        <div
+          style="width: 85%; padding: 40px 20px 20px 20px; border: 2px dashed #9aa0a6; border-radius: 16px; position: relative; margin: 10px 0; box-sizing: border-box;">
+          <div
+            style="position: absolute; top: -16px; left: 40px; background: white; padding: 0 15px; color: #5f6368; font-weight: 700; font-size: 1.1rem; border-radius: 8px;">
+            Orchestration (managed by Airflow, Prefect, etc.)
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 24px; align-items: center; width: 100%;">
+            <div
+              style="width: 90%; padding: 30px; background: var(--google-bg); border: 1px solid #dadce0; border-radius: 12px; box-sizing: border-box;">
+              <h4 class="highlight-green" style="margin-bottom: 8px;">Ingestion layer</h4>
+              <p class="muted-text" style="margin:0;">Kafka · CDC · Fivetran · batch</p>
+            </div>
+            <div
+              style="width: 90%; padding: 30px; background: var(--google-bg); border: 1px solid #dadce0; border-radius: 12px; box-sizing: border-box;">
+              <h4 class="highlight-yellow" style="margin-bottom: 8px;">Processing</h4>
+              <p class="muted-text" style="margin:0;">Spark · Python · dbt · SQL</p>
+            </div>
+            <div
+              style="width: 90%; padding: 30px; background: var(--google-bg); border: 1px solid #dadce0; border-radius: 12px; box-sizing: border-box;">
+              <h4 class="highlight-red" style="margin-bottom: 8px;">Warehouse / Lake</h4>
+              <p class="muted-text" style="margin:0;">BigQuery · Snowflake · S3 · Iceberg</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="muted-text" style="font-weight: 700;">↓ closer to business</div>
+      </div>
+      <div style="margin-top: 60px; padding: 30px; background: rgba(251, 188, 5, 0.1); border-radius: 12px;">
+        <p style="color: var(--google-yellow); font-weight: 700; margin: 0; font-size: 1.2em;">Above all of this sits a
+          semantic / catalog layer — and in the AI era, it's where the leverage really is.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 16: Batch vs Streaming -->
+  <section class="section-container">
+    <h2 class="text-center">Batch vs. streaming</h2>
+    <div class="grid-2">
+      <div class="card text-center" style="padding: 60px 40px;">
+        <h3 class="highlight-blue" style="font-size: 3rem; margin-bottom: 40px;">Batch</h3>
+        <ul class="muted-text text-left" style="font-size: 1.1em; display: inline-block; padding-left: 20px;">
+          <li>Run on schedule</li>
+          <li>Lower cost, simpler ops</li>
+          <li>Slight delay (minutes to hours)</li>
+          <li>Most analytics & reporting</li>
+          <li>Most companies, most of the time</li>
+        </ul>
+      </div>
+      <div class="card text-center" style="padding: 60px 40px;">
+        <h3 class="highlight-green" style="font-size: 3rem; margin-bottom: 40px;">Streaming</h3>
+        <ul class="muted-text text-left" style="font-size: 1.1em; display: inline-block; padding-left: 20px;">
+          <li>Run continuously</li>
+          <li>Real-time, event-driven</li>
+          <li>Higher complexity, harder to debug</li>
+          <li>Fraud, alerts, live dashboards</li>
+          <li>AI agents need this more and more</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 100%; margin-top: 40px; padding: 30px; background: rgba(234, 67, 53, 0.1); border-radius: 12px; text-align: center;">
+      <p style="color: var(--google-red); font-weight: 700; margin: 0; font-size: 1.2em;">Default to batch unless you
+        have a real reason to stream. “Real-time” is expensive.</p>
+    </div>
+  </section>
+
+  <!-- Slide 17 & 18 & 19 -->
+  <section class="section-container">
+    <h2 class="text-center">ETL vs. ELT</h2>
+    <div class="grid-2">
+      <div class="card text-center" style="padding: 60px;">
+        <h3 class="highlight-red" style="font-size: 2.5rem;">ETL</h3>
+        <p class="muted-text" style="margin-bottom: 40px;">(the old way)</p>
+        <div style="font-size: 1.4em; font-weight: 700; margin-bottom: 40px;">
+          Extract <span style="color: #dadce0;">→</span> Transform <span style="color: #dadce0;">→</span> Load
+        </div>
+        <p class="muted-text text-left" style="line-height: 1.8;">Transform happens before loading. Limited by your
+          processing infra.</p>
+      </div>
+      <div class="card text-center" style="padding: 60px;">
+        <h3 class="highlight-blue" style="font-size: 2.5rem;">ELT</h3>
+        <p class="muted-text" style="margin-bottom: 40px;">(today, in the cloud)</p>
+        <div style="font-size: 1.4em; font-weight: 700; margin-bottom: 40px;">
+          Extract <span style="color: #dadce0;">→</span> Load <span style="color: #dadce0;">→</span> Transform<br>
+          <span style="font-size: 0.7em; color: var(--google-blue); font-weight: 400;">(in warehouse)</span>
+        </div>
+        <p class="muted-text text-left" style="line-height: 1.8;">Cloud warehouses made compute cheap — dump first,
+          transform later. Speeds up development, but requires strict governance to avoid chaos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <div class="card">
+      <h2 class="text-center">Orchestration</h2>
+      <p class="text-center muted-text" style="margin-bottom: 60px; font-size: 1.2em;">Keeping pipelines in order</p>
+      <div class="grid-2" style="align-items: center;">
+        <div style="padding: 0 20px;">
+          <ul style="font-size: 1.1em; line-height: 2;">
+            <li><strong style="color: var(--google-text);">Dependencies:</strong> <span class="muted-text">Run B only
+                after A succeeds.</span></li>
+            <li><strong style="color: var(--google-text);">Retries:</strong> <span class="muted-text">Transient failure?
+                Try again with backoff.</span></li>
+            <li><strong style="color: var(--google-text);">Schedules & SLAs:</strong> <span class="muted-text">Daily at
+                2am, hourly, on-event.</span></li>
+            <li><strong style="color: var(--google-text);">Backfills:</strong> <span class="muted-text">Re-run yesterday
+                — or the last 6 months.</span></li>
+          </ul>
+        </div>
+        <div class="text-center"
+          style="background: var(--google-bg); padding: 50px; border-radius: 12px; border: 1px solid #dadce0;">
+          <h3 style="color: var(--google-yellow); margin-bottom: 30px; font-size: 2rem;">A simple DAG</h3>
+          <div style="font-weight: 700; font-size: 1.5em; line-height: 2.5;">
+            <span style="color: var(--google-blue);">extract</span> → <span style="color: var(--google-green);">clean
+              A</span> → <span style="color: var(--google-red);">load</span><br>
+            <span style="color: var(--google-blue);">extract</span> → <span style="color: var(--google-yellow);">clean
+              B</span> → <span style="color: var(--google-red);">load</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <h2 class="text-center">Real tools used in industry</h2>
+    <div class="grid-2">
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-blue" style="margin-bottom: 20px;">Ingestion</h3>
+        <p class="muted-text" style="font-size: 1.1em;">Kafka, Debezium / CDC, Fivetran, Airbyte</p>
+      </div>
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-green" style="margin-bottom: 20px;">Processing</h3>
+        <p class="muted-text" style="font-size: 1.1em;">Spark, Python / Pandas, dbt, Dataflow</p>
+      </div>
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-yellow" style="margin-bottom: 20px;">Orchestration</h3>
+        <p class="muted-text" style="font-size: 1.1em;">Airflow, Prefect, Dagster, Cloud Composer</p>
+      </div>
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-red" style="margin-bottom: 20px;">Warehouse</h3>
+        <p class="muted-text" style="font-size: 1.1em;">BigQuery, Snowflake, Redshift, Databricks</p>
+      </div>
+    </div>
+    <div
+      style="width: 100%; margin-top: 40px; padding: 30px; background: rgba(66, 133, 244, 0.1); border-radius: 12px; text-align: center;">
+      <p style="color: var(--google-blue); font-weight: 700; margin: 0; font-size: 1.2em;">Don't memorize tools. Learn
+        the layer they live in — tools rotate, layers don't.</p>
+    </div>
+  </section>
+
+  <!-- Slide 20 & 21: Challenges -->
+  <section class="section-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <div class="badge badge-red">Section 04</div>
+      <h2 style="font-size: 3.5rem; color: var(--google-red);">Real-world challenges</h2>
+    </div>
+    <div class="card" style="padding: 60px;">
+      <h3 class="text-center" style="margin-bottom: 60px; font-size: 2.5rem;">When pipelines break</h3>
+      <div class="grid-2" style="gap: 50px;">
+        <div>
+          <h4 class="highlight-blue" style="font-size: 1.5rem;">Schema drift</h4>
+          <p class="muted-text">Backend renamed a column. You find out at 3am.</p>
+        </div>
+        <div>
+          <h4 class="highlight-yellow" style="font-size: 1.5rem;">Upstream outage</h4>
+          <p class="muted-text">Source API changed auth. Data stopped flowing. Nobody told you.</p>
+        </div>
+        <div>
+          <h4 class="highlight-red" style="font-size: 1.5rem;">Silent bad data</h4>
+          <p class="muted-text">Pipeline ran fine. Numbers are wrong. This is the worst kind.</p>
+        </div>
+        <div>
+          <h4 class="highlight-green" style="font-size: 1.5rem;">Cost blowups</h4>
+          <p class="muted-text">A query scans a billion rows. Your finance team calls.</p>
+        </div>
+      </div>
+      <div
+        style="margin-top: 60px; padding: 30px; background: rgba(234, 67, 53, 0.1); border-radius: 12px; text-align: center;">
+        <p style="color: var(--google-red); font-weight: 700; margin: 0; font-size: 1.2em;">Senior DEs aren't ones who
+          never break things. They're ones who detect, recover, and prevent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <h2 class="text-center">Scaling data systems</h2>
+    <div class="grid-2">
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-blue" style="margin-bottom: 20px;">01 Partition smartly</h3>
+        <p class="muted-text" style="font-size: 1.1em;">By date, by region — query only what you need. Most cost wins
+          start here.</p>
+      </div>
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-green" style="margin-bottom: 20px;">02 Push compute, not data</h3>
+        <p class="muted-text" style="font-size: 1.1em;">Move processing to where the data lives. Don't drag terabytes
+          across the network.</p>
+      </div>
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-red" style="margin-bottom: 20px;">03 Cost is a constraint</h3>
+        <p class="muted-text" style="font-size: 1.1em;">AI can write a query that burns a week of budget in an
+          afternoon. Cloud bills are a real engineering problem.</p>
+      </div>
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-yellow" style="margin-bottom: 20px;">04 Profile before optimizing</h3>
+        <p class="muted-text" style="font-size: 1.1em;">Don't tune what isn't slow. Measure first, then act.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <div class="card" style="padding: 60px;">
+      <h2 class="text-center" style="margin-bottom: 60px;">Data quality & trust</h2>
+      <div class="grid-2" style="gap: 50px;">
+        <div
+          style="padding: 40px; background: rgba(234, 67, 53, 0.05); border-radius: 12px; border: 1px solid rgba(234, 67, 53, 0.2);">
+          <h3 style="color: var(--google-red); margin-bottom: 24px;">How bad data reaches a dashboard</h3>
+          <ol class="muted-text" style="font-size: 1.1em; line-height: 1.8;">
+            <li>Backend rename column</li>
+            <li>Pipeline runs anyway</li>
+            <li>Wrong number lands in BI</li>
+            <li>Stakeholder makes decision</li>
+            <li>Trust is gone for months</li>
+          </ol>
+        </div>
+        <div
+          style="padding: 40px; background: rgba(52, 168, 83, 0.05); border-radius: 12px; border: 1px solid rgba(52, 168, 83, 0.2);">
+          <h3 style="color: var(--google-green); margin-bottom: 24px;">Shift left — catch it at the source</h3>
+          <ul class="muted-text" style="font-size: 1.1em; list-style-type: none; padding-left: 0; line-height: 1.8;">
+            <li><span style="color: var(--google-green); font-weight: bold; margin-right: 10px;">✓</span> Data contracts
+              at the producer</li>
+            <li><span style="color: var(--google-green); font-weight: bold; margin-right: 10px;">✓</span> Schema tests
+              on every run</li>
+            <li><span style="color: var(--google-green); font-weight: bold; margin-right: 10px;">✓</span> Semantic
+              definitions you can cite</li>
+            <li><span style="color: var(--google-green); font-weight: bold; margin-right: 10px;">✓</span> Lineage from
+              dashboard to source</li>
+            <li><span style="color: var(--google-green); font-weight: bold; margin-right: 10px;">✓</span> Quality is
+              everyone's job</li>
+          </ul>
+        </div>
+      </div>
+      <div
+        style="margin-top: 60px; padding: 30px; background: rgba(66, 133, 244, 0.1); border-radius: 12px; text-align: center;">
+        <p style="color: var(--google-blue); font-weight: 700; margin: 0; font-size: 1.2em;">In the AI era, the semantic
+          layer matters more, not less. AI is only as smart as the context you give it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <h2 class="text-center" style="margin-bottom: 40px;">Cross-team communication</h2>
+    <div class="card" style="padding: 60px;">
+      <div style="margin-bottom: 50px;">
+        <h3 style="color: var(--google-text);">"Why is the number different from last week?"</h3>
+        <p style="color: var(--google-blue); font-weight: 700; font-size: 1.2em; margin-top: 16px;">→ A late-arriving
+          record changed the partition. Trace lineage, explain in plain language.</p>
+      </div>
+      <div style="margin-bottom: 50px;">
+        <h3 style="color: var(--google-text);">"Can we get this in real-time?"</h3>
+        <p style="color: var(--google-blue); font-weight: 700; font-size: 1.2em; margin-top: 16px;">→ Define real-time.
+          Hourly is cheap; sub-second is a 10× cost. Help them choose.</p>
+      </div>
+      <div>
+        <h3 style="color: var(--google-text);">"This dashboard is broken."</h3>
+        <p style="color: var(--google-blue); font-weight: 700; font-size: 1.2em; margin-top: 16px;">→ Probably trust,
+          not bugs. Walk them through the metric definition.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 25 & 26 & 27: Learning -->
+  <section class="section-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <div class="badge badge-blue">Section 05</div>
+      <h2 style="font-size: 3.5rem; color: var(--google-blue);">How to become a data engineer</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-red" style="margin-bottom: 20px;">Must-have</h3>
+        <p class="muted-text" style="font-size: 1.2em;">SQL · Python · Linux basics · Git</p>
+      </div>
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-yellow" style="margin-bottom: 20px;">Important</h3>
+        <p class="muted-text" style="font-size: 1.2em;">Cloud (GCP/AWS) · pipeline tools · schema design</p>
+      </div>
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-green" style="margin-bottom: 20px;">Nice to have</h3>
+        <p class="muted-text" style="font-size: 1.2em;">Spark · Kafka · distributed systems</p>
+      </div>
+      <div class="card text-center" style="padding: 50px;">
+        <h3 class="highlight-blue" style="margin-bottom: 20px;">Mindset</h3>
+        <p class="muted-text" style="font-size: 1.2em;">Think in systems, not scripts. Ask why before how.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <div class="card" style="padding: 60px;">
+      <h2 class="text-center" style="margin-bottom: 60px;">A learning roadmap</h2>
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; text-align: center; padding: 40px; background: var(--google-bg); border-radius: 12px; border: 1px solid #dadce0;">
+        <div style="flex: 1;">
+          <h3 class="highlight-blue" style="font-size: 2rem;">SQL</h3>
+          <p class="muted-text" style="font-size: 1.1em;">foundation</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div style="flex: 1;">
+          <h3 class="highlight-green" style="font-size: 2rem;">Python</h3>
+          <p class="muted-text" style="font-size: 1.1em;">scripting & ETL</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div style="flex: 1;">
+          <h3 class="highlight-yellow" style="font-size: 2rem;">Pipelines</h3>
+          <p class="muted-text" style="font-size: 1.1em;">Airflow + dbt</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div style="flex: 1;">
+          <h3 class="highlight-red" style="font-size: 2rem;">Cloud</h3>
+          <p class="muted-text" style="font-size: 1.1em;">GCP / AWS</p>
+        </div>
+        <div style="color: #dadce0; font-size: 2.5rem; font-weight: bold;">→</div>
+        <div style="flex: 1;">
+          <h3 class="highlight-blue" style="font-size: 2rem;">Distributed</h3>
+          <p class="muted-text" style="font-size: 1.1em;">Spark / Kafka</p>
+        </div>
+      </div>
+      <div
+        style="margin-top: 60px; padding: 30px; background: rgba(234, 67, 53, 0.1); border-radius: 12px; text-align: center;">
+        <p style="color: var(--google-red); font-weight: 700; margin: 0; font-size: 1.2em;">Don't skip steps. You can't
+          judge what AI gives you if you've never built it yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <h2 class="text-center">How to build your portfolio</h2>
+    <div class="grid-2">
+      <div class="card" style="padding: 50px; border-top: 8px solid var(--google-green);">
+        <h3 style="color: var(--google-green); margin-bottom: 30px; font-size: 2rem;">Do this</h3>
+        <ul class="muted-text" style="font-size: 1.2em; list-style-type: none; padding-left: 0; line-height: 2;">
+          <li><span style="color: var(--google-green); font-weight: bold; margin-right: 12px;">✓</span> Pick a real
+            dataset you care about</li>
+          <li><span style="color: var(--google-green); font-weight: bold; margin-right: 12px;">✓</span> Build an
+            end-to-end pipeline</li>
+          <li><span style="color: var(--google-green); font-weight: bold; margin-right: 12px;">✓</span> Deploy it to a
+            free-tier cloud account</li>
+          <li><span style="color: var(--google-green); font-weight: bold; margin-right: 12px;">✓</span> Write up
+            problems and solutions</li>
+          <li><span style="color: var(--google-green); font-weight: bold; margin-right: 12px;">✓</span> Put it on
+            GitHub. README matters.</li>
+        </ul>
+      </div>
+      <div class="card" style="padding: 50px; border-top: 8px solid var(--google-red);">
+        <h3 style="color: var(--google-red); margin-bottom: 30px; font-size: 2rem;">Not that</h3>
+        <ul class="muted-text" style="font-size: 1.2em; list-style-type: none; padding-left: 0; line-height: 2;">
+          <li><span style="color: var(--google-red); font-weight: bold; margin-right: 12px;">✗</span> Stacking
+            certificates without projects</li>
+          <li><span style="color: var(--google-red); font-weight: bold; margin-right: 12px;">✗</span> Following
+            tutorials without modifying anything</li>
+          <li><span style="color: var(--google-red); font-weight: bold; margin-right: 12px;">✗</span> Toy datasets
+            nobody else cares about</li>
+          <li><span style="color: var(--google-red); font-weight: bold; margin-right: 12px;">✗</span> A README with one
+            line of text</li>
+          <li><span style="color: var(--google-red); font-weight: bold; margin-right: 12px;">✗</span> Hiding the broken
+            parts of your project</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 100%; margin-top: 40px; padding: 30px; background: rgba(66, 133, 244, 0.1); border-radius: 12px; text-align: center;">
+      <p style="color: var(--google-blue); font-weight: 700; margin: 0; font-size: 1.2em;">Hiring managers want to see
+        judgment, not just completion.</p>
+    </div>
+  </section>
+
+  <!-- Slide 29: Career -->
+  <section class="section-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <div class="badge badge-green">Section 06</div>
+      <h2 style="font-size: 3.5rem; color: var(--google-green);">Career advice & Q&A</h2>
+    </div>
+
+    <div class="card" style="padding: 60px;">
+      <h3 class="text-center" style="margin-bottom: 50px; font-size: 2.5rem;">Industry landscape & the AI era</h3>
+      <div class="grid-2" style="gap: 50px;">
+        <div style="padding: 40px; background: var(--google-bg); border-radius: 12px;">
+          <h4 class="highlight-blue" style="font-size: 1.8rem;">Demand is steady</h4>
+          <p class="muted-text" style="font-size: 1.2em;">DE postings stayed strong even through tech layoffs. Data work
+            doesn't go away in a downturn.</p>
+        </div>
+        <div style="padding: 40px; background: var(--google-bg); border-radius: 12px;">
+          <h4 class="highlight-green" style="font-size: 1.8rem;">Role is shifting</h4>
+          <p class="muted-text" style="font-size: 1.2em;">Less hand-rolling pipelines. More designing systems, owning
+            quality, working with AI.</p>
+        </div>
+      </div>
+      <div
+        style="margin-top: 60px; padding: 30px; background: rgba(52, 168, 83, 0.1); border-radius: 12px; text-align: center;">
+        <p style="color: var(--google-green); font-weight: 700; margin: 0; font-size: 1.4em;">Stop thinking like a
+          developer. Start thinking like an architect.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <h2 class="text-center" style="margin-bottom: 50px;">Common mistakes students make</h2>
+    <div class="grid-2">
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-red" style="font-size: 1.8rem; margin-bottom: 20px;">Tool obsession</h3>
+        <p class="muted-text" style="font-size: 1.1em; line-height: 1.8;">Chasing every new framework. The fundamentals
+          — SQL, modeling, why pipelines fail — are what compound.</p>
+      </div>
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-red" style="font-size: 1.8rem; margin-bottom: 20px;">Skipping the boring parts</h3>
+        <p class="muted-text" style="font-size: 1.1em; line-height: 1.8;">Modeling, testing, documentation. These are
+          what separate a junior from a senior.</p>
+      </div>
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-red" style="font-size: 1.8rem; margin-bottom: 20px;">Not building anything real</h3>
+        <p class="muted-text" style="font-size: 1.1em; line-height: 1.8;">Tutorials are not projects. Build something
+          messy with real-world data.</p>
+      </div>
+      <div class="card" style="padding: 50px;">
+        <h3 class="highlight-red" style="font-size: 1.8rem; margin-bottom: 20px;">Outsourcing thinking to AI</h3>
+        <p class="muted-text" style="font-size: 1.1em; line-height: 1.8;">AI gives you options. You make the call. Read
+          what it generates. Question it. Own it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container text-center">
+    <div class="card" style="padding: 100px 60px; max-width: 800px;">
+      <h1 style="color: var(--google-blue); font-size: 6rem; margin-bottom: 30px;">Q&A</h1>
+      <p class="muted-text" style="font-size: 1.5em; margin-bottom: 60px;">Ask me anything — career, technical, or
+        anything in between.</p>
+
+
+
+      <div style="margin-top: 40px;">
+        <p style="font-size: 1.5em; font-weight: 700; margin-bottom: 30px;">Allen Shi</p>
+        <div style="display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;">
+          <div style="text-align: center;">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://uuboyscy.dev" alt="Website QR Code" style="border-radius: 12px; border: 1px solid #dadce0; padding: 15px; background: white; width: 200px; height: 200px;">
+            <p style="margin-top: 20px; margin-bottom: 8px; font-weight: 700; font-size: 1.2em; color: var(--google-text);">Website</p>
+            <a href="https://uuboyscy.dev" target="_blank" style="color: var(--google-blue); font-size: 0.9em; text-decoration: none;">uuboyscy.dev</a>
+          </div>
+          <div style="text-align: center;">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.linkedin.com/in/chengyou-shi/" alt="LinkedIn QR Code" style="border-radius: 12px; border: 1px solid #dadce0; padding: 15px; background: white; width: 200px; height: 200px;">
+            <p style="margin-top: 20px; margin-bottom: 8px; font-weight: 700; font-size: 1.2em; color: var(--google-text);">LinkedIn</p>
+            <a href="https://www.linkedin.com/in/chengyou-shi/" target="_blank" style="color: var(--google-blue); font-size: 0.9em; text-decoration: none;">linkedin.com/in/chengyou-shi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+
+</html>
